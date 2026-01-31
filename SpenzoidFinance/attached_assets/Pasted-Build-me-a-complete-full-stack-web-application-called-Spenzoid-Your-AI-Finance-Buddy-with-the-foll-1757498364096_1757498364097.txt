@@ -1,0 +1,80 @@
+Build me a complete full-stack web application called Spenzoid – Your AI Finance Buddy with the following requirements:
+
+🎨 Frontend (React + TailwindCSS + shadcn/ui):
+
+Keep the orange + white + black color scheme (as in prototype screenshot).
+
+Sidebar navigation with icons: Welcome, Create Account, Onboarding, Add Expense, Dashboard, AI Chat, Learn, Reports.
+
+Welcome page with a hero section (Create Account + Login buttons).
+
+Cards for: Smart Budgeting, Personalized Goals, Learn & Grow.
+
+Dashboard with expense charts (pie + bar), recent expenses, monthly budget progress.
+
+AI Chat page for finance Q&A with chatbot-style UI.
+
+Learn page with gamified financial literacy modules (progress bars, streak counters, badges, leaderboard).
+
+⚙️ Backend (Python FastAPI or Node.js Express):
+
+Authentication with JWT (signup, login, password hashing).
+
+Endpoints for managing expenses (add, edit, delete, list).
+
+Endpoints for goals & gamification (points, badges, streak tracking).
+
+AI endpoint: /ai/chat → connects to an AI model (use placeholder now).
+
+Database schema: Users, Expenses, Goals, Rewards (MongoDB preferred).
+
+🤖 AI Agent:
+
+Finance advisor agent that analyzes user expenses and suggests:
+
+Budget optimizations
+
+Savings tips
+
+Personalized financial goals
+
+Expose via API so frontend AI Chat page can call it.
+
+🏆 Gamification:
+
+Track points for completing actions (adding expenses, finishing lessons).
+
+Award badges (e.g., “Budget Master”, “Savings Streak”).
+
+Leaderboard of top users.
+
+Show streak counter for daily engagement.
+
+📦 Deployment:
+
+Include docker-compose.yml with frontend, backend, and MongoDB containers.
+
+Provide .env.example with variables (DB_URI, JWT_SECRET, AI_KEY).
+
+Write README.md with setup + run instructions.
+
+🛠️ Code Quality:
+
+Clean modular structure (routes, services, models, components).
+
+Use comments + docstrings.
+
+Include unit tests for APIs (pytest or Jest).
+
+✅ Final Deliverable:
+A working Spenzoid app with:
+
+React frontend (matching provided prototype UI + color scheme)
+
+Backend API (auth, expenses, goals, gamification, AI agent)
+
+Database (MongoDB)
+
+AI Chat integration
+
+Gamified learning modules

@@ -1,0 +1,112 @@
+We already have a running Spenzoid project with frontend and backend. Right now it shows a welcome screen and allows basic expense tracking. I want you to modify the existing codebase (not rebuild from scratch) to turn it into a full-fledged Agentic AI app.
+
+🔹 Required Changes
+1. Start Flow Update
+
+Remove the current welcome screen.
+
+On app start, show Login / Signup page.
+
+After signup, redirect to a Questionnaire page that asks:
+
+Monthly Income Range
+
+Financial Goal (Save, Invest, Education, Emergency Fund)
+
+Risk Appetite (Low/Medium/High)
+
+Spending Habit (Saver, Balanced, Spender)
+
+Save answers in a user_profile table in SQLite.
+
+2. Agentic AI Setup
+
+Create multiple agents inside ai_agent.py:
+
+Budgeting Agent → categorizes expenses, suggests nudges.
+
+Prediction Agent → forecasts monthly spend using past expenses (Linear Regression).
+
+Investment Agent → uses profile (goal + risk) to suggest investments.
+
+Education Agent → delivers quizzes from JSON and tracks XP/streaks.
+
+Chat Agent → conversational mentor that explains transactions and financial concepts.
+
+Add agent_manager.py → central orchestrator that routes tasks (e.g., “add_expense” → Budget Agent, “predict” → Prediction Agent).
+
+3. Backend (Flask)
+
+Add APIs:
+
+/signup, /login, /set_profile, /get_profile
+
+/add_expense, /get_expenses
+
+/predict, /chat
+
+/quiz/start, /quiz/answer
+
+Store synthetic dataset (expense_data.csv) in /backend/sample_data.
+
+Train simple ML model on dataset (use scikit-learn).
+
+4. Frontend (React)
+
+Pages to update/add:
+
+Login.js → login form (calls /login).
+
+Signup.js → signup form (calls /signup).
+
+Questionnaire.js → calls /set_profile.
+
+Dashboard.js → shows expenses, charts, predictions, and quick “Ask Copilot” button.
+
+AIChat.js → chat UI (calls /chat).
+
+Quiz.js → quiz interface with XP/streak tracker.
+
+Add navigation between pages.
+
+Use fetch to call backend APIs.
+
+Replace placeholder welcome page with Dashboard after login + questionnaire.
+
+5. Gamification
+
+Add JSON file with quiz questions.
+
+Store user progress (XP, streaks) in quiz_progress table.
+
+Update dashboard to show XP & streak.
+
+6. Reports & Visuals
+
+On Dashboard:
+
+Pie chart of categories (Recharts).
+
+Line chart for predicted vs actual spending.
+
+Goal progress bar.
+
+7. README Update
+
+Add instructions: how to run backend, seed DB, run frontend.
+
+Explain agentic workflow (agents, orchestration).
+
+Note: This project is student-safe (manual inputs, synthetic dataset, no UPI/bank integration).
+
+🔹 Deliverables
+
+Modify existing codebase (keep structure).
+
+Add new backend files (agent_manager.py, ai_agent.py, sample_data/expense_data.csv).
+
+Update frontend with new pages & routes.
+
+Provide updated README.md.
+
+⚡ Reminder: This is a student project → no live payment/UPI/bank APIs. Use manual entry + synthetic dataset instead.
